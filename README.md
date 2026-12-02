@@ -2,42 +2,41 @@
 
 Final project Desain dan Analisis Algoritma, Informatika UNS.
 
-Penelitian ini memodelkan elevasi sebagai graf berbobot dengan estimasi energi Minetti dan penalti kemiringan. A*, Dijkstra, dan Bellman–Ford dibandingkan pada medan sintetis dan DEMNAS aktual. Eksperimen koridor GPX menguji hubungan antara biaya minimum, keterhubungan graf, dan kesesuaian spasial.
+Project ini membandingkan A*, Dijkstra, dan Bellman–Ford untuk mencari lintasan dengan biaya minimum. Data ketinggian gunung diubah menjadi graf, lalu biaya perpindahan dihitung berdasarkan estimasi energi dan kemiringan medan. Kami juga menguji pengaruh pembatasan koridor GPX terhadap lintasan yang dihasilkan.
 
-## Struktur repository
+## Dataset
 
-- [Dataset/DEMNAS](Dataset/DEMNAS/): empat raster elevasi utama.
-- [Dataset/GPX](Dataset/GPX/): rekaman lintasan pendaki.
-- [Dataset/KRB](Dataset/KRB/): peta kawasan rawan bencana sebagai referensi.
-- [Dataset/SRTM](Dataset/SRTM/): raster untuk inventaris topografi awal.
-- [Source_Code](Source_Code/): program eksperimen, modul inti, konfigurasi, dan unit test.
+- `Dataset/DEMNAS` - empat file elevasi dari [BIG](https://tanahair.indonesia.go.id/demnas/), sebagai data utama.
+- `Dataset/GPX` - [rekaman pendakian Raung via Kalibaru](https://www.wikiloc.com/mountaineering-trails/mount-raung-puncak-sejati-true-summit-via-kalibaru-174536200).
+- `Dataset/KRB` - peta kawasan rawan bencana dari PVMBG dan BNPB, sebagai referensi pembahasan.
+- `Dataset/SRTM` - data Skadi SRTM untuk pemeriksaan topografi awal.
 
-## Kode penyusun artikel
+Data pihak ketiga tetap mengikuti ketentuan sumber masing-masing.
 
-| File | Fungsi |
-| --- | --- |
-| `inspect_dem.py` | Inventaris dan visualisasi topografi awal (SRTM). |
-| `main.py` | Eksperimen medan sintetis. |
-| `main_aktual.py` | Benchmark DEMNAS: biaya, waktu, resolusi, dan sensitivitas lambda. |
-| `validasi_aktual.py` | Evaluasi deviasi GPX dan pengukuran RSS. |
-| `eksperimen_koridor.py` | Pengaruh radius koridor GPX terhadap biaya, deviasi, dan konektivitas. |
+## Source code
 
-Kelima program memanggil tujuh modul di `Source_Code/src/`: pemuatan DEM, pembentukan graf, fungsi biaya, A*/Dijkstra, Bellman–Ford, evaluasi, dan visualisasi. Folder `tests/` menguji fungsi tersebut. 
+- `inspect_dem.py` - pemeriksaan data elevasi dan pembuatan peta topografi.
+- `main.py` - eksperimen dengan medan sintetis.
+- `main_aktual.py` - eksperimen utama menggunakan DEMNAS.
+- `validasi_aktual.py` - perbandingan lintasan dengan GPX dan pengukuran memori.
+- `eksperimen_koridor.py` - pengujian variasi radius koridor GPX.
 
-## Menjalankan program
+Implementasi algoritma dan fungsi perhitungan ada di folder `Source_Code/src`.
 
-Buka terminal di `Source_Code` dan ikuti [panduan eksperimen](Source_Code/README.md). Gunakan Python 3.11 atau lebih baru.
+## Cara menjalankan
 
-```sh
+Gunakan Python 3.11 atau lebih baru.
+
+```bash
 cd Source_Code
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 ```
 
-Data mentah tidak disertakan dalam unggahan awal. Lihat [panduan dataset](Dataset/README.md). Folder `Hasil_Eksperimen/` dibuat otomatis saat program dijalankan dan tidak dilacak Git. Simpan hasil asli secara lokal untuk reproduksi dan pemeriksaan artikel.
+Untuk menjalankan eksperimen, lihat [panduan di Source_Code](Source_Code/README.md). Hasil berupa CSV dan grafik akan tersimpan di folder Hasil_Eksperimen secara lokal.
 
-## Batas penelitian
+## Catatan
 
-Hasil hanya berlaku untuk konfigurasi graf dan fungsi biaya yang diuji. CRS TIFF yang tidak tercantum diasumsikan EPSG:4326; batas kaldera merupakan interpretasi sementara. GPX yang sama digunakan untuk membentuk dan mengevaluasi koridor; KRB tidak digunakan sebagai masker graf. Model ini bukan rekomendasi jalur pendakian atau bukti keselamatan.
+Batas kaldera pada model merupakan hasil interpretasi sementara. Peta KRB tidak digunakan sebagai mask graf. GPX yang sama digunakan untuk membentuk dan mengevaluasi koridor, sehingga hasilnya bukan validasi independen atau rekomendasi jalur pendakian. CRS TIFF yang kosong diasumsikan EPSG:4326.
 
-Pengembangan kode dan naskah dibantu AI generatif; hasil dan interpretasi perlu diverifikasi oleh penulis penelitian.
+Kode dan naskah dikembangkan dengan bantuan AI generatif dan perlu diverifikasi oleh penulis.

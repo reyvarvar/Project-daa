@@ -71,7 +71,7 @@ Default grid koridor 90 dan 60 m. Pengujian 30 m dapat dilakukan dengan `--resol
 
 ## 7. Konfigurasi dan batasan
 
-`config.json`: massa 75 kg, λ 3, onset 15°, batas arah 35°, batas permukaan 40°. Domain Minetti |s| ≤ 0,45 memberikan batas perpindahan efektif sekitar 24,23°. `q` adalah maksimum sudut perpindahan dan kemiringan permukaan kedua sel. CRS TIFF kosong diasumsikan EPSG:4326; reproyeksi ke EPSG:32750. Start/goal berasal dari GPX; kaldera merupakan interpretasi sementara; KRB belum menjadi masker. Lihat `../Dataset/README.md` dan makalah. Model bukan petunjuk pendakian atau penilaian keselamatan.
+`config.json`: massa 75 kg, λ 3, onset 15°, batas arah 35°, batas permukaan 40°. Domain Minetti |s| ≤ 0,45 memberikan batas perpindahan efektif sekitar 24,23°. `q` adalah maksimum sudut perpindahan dan kemiringan permukaan kedua sel. CRS TIFF kosong diasumsikan EPSG:4326; reproyeksi ke EPSG:32750. Start/goal berasal dari GPX; kaldera merupakan interpretasi sementara; KRB belum menjadi masker. Lihat daftar sumber dataset pada README utama dan makalah. Model bukan petunjuk pendakian atau penilaian keselamatan.
 
 - BBOX aktual (113.96, -8.30, 114.075, -8.10); resolusi asli DEMNAS sekitar 8 m, resolusi graf 90/60/30 m. Potensi artefak tepi tile belum diuji.
 - GPX dipotong sampai titik maksimum elevasi GPS pertama (3094 titik). Titik awal bukan basecamp resmi; titik akhir bukan hasil survei. Elevasi GPS mentah belum divalidasi dan energi GPX tidak dihitung paksa.
