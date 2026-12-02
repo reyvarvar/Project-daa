@@ -4,6 +4,18 @@ Studi kasus Gunung Raung. Final project Desain dan Analisis Algoritma, Informati
 
 Penelitian ini memodelkan elevasi sebagai graf berbobot dengan estimasi energi Minetti dan penalti kemiringan. A*, Dijkstra, dan Bellman–Ford dibandingkan pada medan sintetis dan DEMNAS aktual. Eksperimen koridor GPX menguji hubungan antara biaya minimum, keterhubungan graf, dan kesesuaian spasial.
 
+## Kode penyusun artikel
+
+| File | Fungsi |
+| --- | --- |
+| `inspect_dem.py` | Inventaris dan visualisasi topografi awal (SRTM). |
+| `main.py` | Eksperimen medan sintetis. |
+| `main_aktual.py` | Benchmark DEMNAS: biaya, waktu, resolusi, dan sensitivitas lambda. |
+| `validasi_aktual.py` | Evaluasi deviasi GPX dan pengukuran RSS. |
+| `eksperimen_koridor.py` | Pengaruh radius koridor GPX terhadap biaya, deviasi, dan konektivitas. |
+
+Kelima program memanggil tujuh modul di `Source_Code/src/`: pemuatan DEM, pembentukan graf, fungsi biaya, A*/Dijkstra, Bellman–Ford, evaluasi, dan visualisasi. Folder `tests/` menguji fungsi tersebut. Kode khusus demo presentasi tidak disertakan.
+
 ## Menjalankan program
 
 Buka terminal di `Source_Code` dan ikuti [panduan eksperimen](Source_Code/README.md). Gunakan Python 3.11 atau lebih baru.
