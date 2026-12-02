@@ -15,10 +15,10 @@ Untuk ringkasnya, perintah berikut memakai `python` dari environment aktif. Pada
 ## Inventaris topografi awal (SRTM)
 
 ```powershell
-python inspect_dem.py ../Dataset/raung_terrain_tiles.tif --source-label "Skadi SRTM" --output ../Hasil_Eksperimen/Topografi_Ulang
+python inspect_dem.py ../Dataset/SRTM/raung_terrain_tiles.tif --source-label "Skadi SRTM" --output ../Hasil_Eksperimen/Topografi_Ulang
 ```
 
-## 2. Simulasi lama (opsional)
+## 2. Eksperimen medan sintetis
 
 ```powershell
 python main.py --suite --repeats 10 --output ../Hasil_Eksperimen/Simulasi_Ulang
@@ -57,7 +57,7 @@ python validasi_aktual.py --results ../Hasil_Eksperimen/DEMNAS_Aktual_Run_Lokal 
 python eksperimen_koridor.py --results ../Hasil_Eksperimen/DEMNAS_Aktual_Run_Lokal --dem @dem --caldera caldera_interpretasi.geojson --output ../Hasil_Eksperimen/DEMNAS_Koridor_Ulang
 ```
 
-Default grid koridor 90 dan 60 m. Pengujian 30 m dapat dilakukan dengan `--resolutions 30` dan output baru, tetapi tidak termasuk hasil makalah. Lihat PANDUAN_AKTUAL.md dan PANDUAN_TAHAP_02.md serta PANDUAN_TAHAP_03.md untuk catatan masing-masing tahap; command tanpa variabel PowerShell juga tersedia di sana.
+Default grid koridor 90 dan 60 m. Pengujian 30 m dapat dilakukan dengan `--resolutions 30` dan output baru, tetapi tidak termasuk hasil makalah. Radius default 90, 180, 270, 500, 1000, dan 2000 m, ditambah kondisi tanpa koridor. Radius adalah jarak dari garis GPX, bukan lebar total. Mask berdasarkan pusat sel; gradien tetap dihitung dari DEM utuh. Hash TIFF dan poligon dicocokkan dengan metadata baseline. Setiap algoritma dijalankan sekali per konfigurasi (42 hasil, bukan benchmark runtime utama).
 
 ## 6. Membaca keluaran
 
@@ -72,3 +72,9 @@ Default grid koridor 90 dan 60 m. Pengujian 30 m dapat dilakukan dengan `--resol
 ## 7. Konfigurasi dan batasan
 
 `config.json`: massa 75 kg, λ 3, onset 15°, batas arah 35°, batas permukaan 40°. Domain Minetti |s| ≤ 0,45 memberikan batas perpindahan efektif sekitar 24,23°. `q` adalah maksimum sudut perpindahan dan kemiringan permukaan kedua sel. CRS TIFF kosong diasumsikan EPSG:4326; reproyeksi ke EPSG:32750. Start/goal berasal dari GPX; kaldera merupakan interpretasi sementara; KRB belum menjadi masker. Lihat `../Dataset/README.md` dan makalah. Model bukan petunjuk pendakian atau penilaian keselamatan.
+
+- BBOX aktual (113.96, -8.30, 114.075, -8.10); resolusi asli DEMNAS sekitar 8 m, resolusi graf 90/60/30 m. Potensi artefak tepi tile belum diuji.
+- GPX dipotong sampai titik maksimum elevasi GPS pertama (3094 titik). Titik awal bukan basecamp resmi; titik akhir bukan hasil survei. Elevasi GPS mentah belum divalidasi dan energi GPX tidak dihitung paksa.
+- Urutan algoritma pada benchmark dirotasi. Runtime mencakup inisialisasi pencarian dan rekonstruksi, tidak mencakup pembentukan graf. Bellman–Ford menggunakan NumPy, A* dan Dijkstra menggunakan heap Python; runtime tidak membuktikan keunggulan kompleksitas umum.
+- RSS diukur terpisah, satu proses per pasangan algoritma–resolusi, dengan interval sampling target 1 ms dan baseline setelah graf dibentuk. Delta RSS bukan total kebutuhan memori algoritma.
+- GPX yang sama dipakai untuk membentuk dan menilai koridor; evaluasi tidak independen. NO_PATH hanya berarti graf model tidak mempunyai lintasan valid, bukan bukti jalur asli putus. Kedekatan GPX tidak membuktikan penurunan risiko.

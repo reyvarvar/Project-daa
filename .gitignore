@@ -7,3 +7,6 @@ venv/
 .env
 .DS_Store
 Thumbs.db
+
+# Output eksperimen lokal
+/Hasil_Eksperimen/

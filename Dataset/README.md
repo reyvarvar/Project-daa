@@ -1,20 +1,14 @@
-## Dataset
+# Dataset penelitian
 
-Letakkan data asli sesuai struktur berikut:
+Folder berikut sudah disiapkan untuk menempatkan data asli. File mentah belum disertakan.
 
-```text
-Dataset/
-  DEMNAS/
-    DEMNAS_1607-62_v1.0.tif
-    DEMNAS_1607-64_v1.0.tif
-    DEMNAS_1707-41_v1.0.tif
-    DEMNAS_1707-43_v1.0.tif
-  GPX/
-    mount-raung-puncak-sejati-true-summit-via-kalibaru.gpx
-  KRB/
-    Original.jpe
-    BAHAYA_LETUSAN_GUNUNGAPI_RAUNG.pdf
-  raung_terrain_tiles.tif
-```
+| Folder | Isi | Penggunaan |
+| --- | --- | --- |
+| [DEMNAS](DEMNAS/) | Empat file TIFF BIG | Input utama eksperimen aktual |
+| [GPX](GPX/) | Rekaman lintasan Gunung Raung | Titik awal/tujuan, pembanding dan koridor |
+| [KRB](KRB/) | Peta PVMBG dan BNPB | Referensi pembahasan, bukan mask graf |
+| [SRTM](SRTM/) | Raster Skadi SRTM | Inventaris topografi awal |
 
-Sumber DEMNAS: https://tanahair.indonesia.go.id/demnas/ . Sumber GPX: https://www.wikiloc.com/mountaineering-trails/mount-raung-puncak-sejati-true-summit-via-kalibaru-174536200 . Peta KRB PVMBG dan BNPB hanya referensi pembahasan. Periksa izin redistribusi sebelum mengunggah data mentah ke repo publik.
+Pertahankan nama file seperti yang tercantum dalam README tiap folder. Kaldera hasil digitasi dan metadata sumber berada di `Source_Code/`. Medan sintetis dibangkitkan oleh kode, sehingga tidak memerlukan file dataset tersendiri.
+
+Pastikan izin redistribusi sebelum mengunggah data pihak ketiga ke repository publik.
