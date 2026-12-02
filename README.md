@@ -12,7 +12,6 @@ Buka terminal di `Source_Code` dan ikuti [panduan eksperimen](Source_Code/README
 cd Source_Code
 python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
-python demo_raung.py
 ```
 
 Data mentah tidak disertakan dalam unggahan awal. Lihat [panduan dataset](Dataset/README.md). Hasil eksperimen ditulis ke `Hasil_Eksperimen/`.
