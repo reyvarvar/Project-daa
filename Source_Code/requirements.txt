@@ -1,0 +1,7 @@
+numpy>=1.24
+matplotlib>=3.7
+pyproj>=3.5
+rasterio>=1.4
+pandas>=2.0
+shapely>=2.0
+psutil>=5.9

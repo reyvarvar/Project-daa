@@ -1,0 +1,4 @@
+{
+  "resolution": 90, "mass": 75, "terrain_limit": 40,
+  "edge_limit": 35, "risk_weight": 3, "risk_onset": 15
+}
